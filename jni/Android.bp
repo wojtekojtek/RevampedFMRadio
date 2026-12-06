@@ -1,0 +1,45 @@
+soong_config_module_type {
+    name: "libfmjni_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "libfmjni",
+    bool_variables: ["no_fm_firmware"],
+    properties: ["cflags"],
+}
+
+libfmjni_cc_defaults {
+    name: "libqcomfmjni_defaults",
+    soong_config_variables: {
+        no_fm_firmware: {
+            cflags: ["-DQCOM_NO_FM_FIRMWARE"],
+        },
+    },
+}
+
+cc_library_shared {
+    name: "libqcomfmjni",
+    defaults: ["libqcomfmjni_defaults"],
+    srcs: [
+        "FmIoctlsInterface.cpp",
+        "ConfigFmThs.cpp",
+        "FmPerformanceParams.cpp",
+        "ConfFileParser.cpp",
+        "FmRadioController.cpp",
+        "LibfmJni.cpp",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    include_dirs: [
+        "frameworks/base/core/jni/include",
+    ],
+    header_libs: [
+        "jni_headers",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdl",
+        "liblog",
+        "libmedia",
+        "libnativehelper",
+    ],
+}

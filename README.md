@@ -87,12 +87,12 @@ AOSP FMRadio | RevampedFMRadio
 1. Clone the branch that corresponds to your device SoC, for example:
     - Use as an <em>in-tree</em> package within the device tree (<em>Recommended</em>):
         ```Console
-        git clone --depth=1 -b qcom https://github.com/iusmac/RevampedFMRadio.git
+        git clone --depth=1 -b qcom https://github.com/wojtekojtek/RevampedFMRadio.git
         ```
     - Use as a project via [Local Manifests](https://gerrit.googlesource.com/git-repo/+/master/docs/manifest-format.md#Local-Manifests) (<em>Not recommended</em>):
         ```xml
-        <remote name="iusmac" fetch="https://github.com/iusmac" revision="qcom" />
-        <project path="packages/apps/RevampedFMRadio" name="RevampedFMRadio" remote="iusmac" />
+        <remote name="wojtekojtek" fetch="https://github.com/wojtekojtek" revision="qcom" />
+        <project path="packages/apps/RevampedFMRadio" name="RevampedFMRadio" remote="wojtekojtek" />
         ```
         **NOTE:** there's a high chance of getting something broken if you always fetch upstream changes. It's recommended to go with <em>in-tree</em> package within your device tree, and from time to time manually merge and check upstream changes.
 
@@ -135,12 +135,9 @@ AOSP FMRadio | RevampedFMRadio
 7. Disable FM firmware support in JNI library, if device doesn't require it:
     ```Console
     # BoardConfig.mk (or device.mk or common.mk)
-    TARGET_QCOM_NO_FM_FIRMWARE := true
-    ```
-    **Note**: you may still need to add the above legacy flag if your Device Tree has already migrated to the newer flag (keep it for upward/forward-compatibility):
-    ```Console
     $(call soong_config_set_bool,libfmjni,no_fm_firmware,true)
     ```
+    **Note**: this Blueprint-only version no longer reads the legacy `TARGET_QCOM_NO_FM_FIRMWARE` flag.
 </details>
 <details><summary><h4>MediaTek SoC-specific part</h4></summary></summary>
 
