@@ -1,0 +1,21 @@
+cc_library_shared {
+    name: "libmtkfmjni",
+    srcs: [
+        "fmr_core.cpp",
+        "fmr_err.cpp",
+        "libfm_jni.cpp",
+        "common.cpp",
+        "custom.cpp",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    header_libs: [
+        "jni_headers",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdl",
+        "liblog",
+    ],
+}

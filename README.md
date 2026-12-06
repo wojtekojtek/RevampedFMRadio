@@ -87,12 +87,12 @@ AOSP FMRadio | RevampedFMRadio
 1. Clone the branch that corresponds to your device SoC, for example:
     - Use as an <em>in-tree</em> package within the device tree (<em>Recommended</em>):
         ```Console
-        git clone --depth=1 -b qcom https://github.com/iusmac/RevampedFMRadio.git
+        git clone --depth=1 -b mtk https://github.com/wojtekojtek/RevampedFMRadio.git
         ```
     - Use as a project via [Local Manifests](https://gerrit.googlesource.com/git-repo/+/master/docs/manifest-format.md#Local-Manifests) (<em>Not recommended</em>):
         ```xml
-        <remote name="iusmac" fetch="https://github.com/iusmac" revision="qcom" />
-        <project path="packages/apps/RevampedFMRadio" name="RevampedFMRadio" remote="iusmac" />
+        <remote name="wojtekojtek" fetch="https://github.com/wojtekojtek" revision="mtk" />
+        <project path="packages/apps/RevampedFMRadio" name="RevampedFMRadio" remote="wojtekojtek" />
         ```
         **NOTE:** there's a high chance of getting something broken if you always fetch upstream changes. It's recommended to go with <em>in-tree</em> package within your device tree, and from time to time manually merge and check upstream changes.
 
